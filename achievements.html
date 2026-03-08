@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | Kanika Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Background */
+    body {
+      background: radial-gradient(circle at top left, #000000, #0a0a0a, #050505);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 80px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(135, 206, 250, 0.2);
+    }
+
+
+    .logo a {
+  color: white;               /* text color white */
+  text-decoration: none;      /* removes underline */
+}
+
+.logo a:hover {
+  color: #f1f1f1;             /* optional: hover color thoda light white */
+}
+
+.logo span {
+  color: #ff66cc;             /* agar 'Portfolio' alag color me chahiye to */
+}
+
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f2efef;
+    }
+
+    .logo span {
+      color: #7dc8f7;
+    }
+
+    .navbar ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #efeded;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background-color: #7dc8f7;
+      transition: width 0.3s;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      color: #7dc8f7;
+    }
+
+    /* Title */
+    h2 {
+      color: #fdfcfc;
+      text-align: center;
+      margin-top: 150px;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background-color: #7dc8f7;
+      margin: 10px auto 0;
+      border-radius: 2px;
+      animation: slideIn 1s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        width: 0;
+      }
+      to {
+        width: 80px;
+      }
+    }
+
+    /* Achievements Section */
+    .project-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 80px 50px;
+    }
+
+    .project-box {
+      width: 320px;
+      height: 400px;
+      background: linear-gradient(145deg, #1a1a1a, #101010);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(135, 206, 250, 0.15);
+      box-shadow: 0 0 15px rgba(135, 206, 250, 0.2);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-box:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px rgba(135, 206, 250, 0.6);
+      border: 1px solid rgba(135, 206, 250, 0.4);
+    }
+
+    .project-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: brightness(0.9);
+      transition: 0.3s ease;
+    }
+
+    .project-box:hover img {
+      filter: brightness(1.1);
+    }
+
+    .project-box h3 {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 20px;
+      color: #cce9fd;
+    }
+
+    .project-box p {
+      padding: 10px 20px;
+      font-size: 14px;
+      color: #ccc;
+      text-align: center;
+    }
+
+    .view-btn {
+      display: inline-block;
+      margin: 15px auto;
+      padding: 8px 20px;
+      background: #7dc8f7;
+      color: #000;
+      text-decoration: none;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: block;
+      width: 130px;
+    }
+
+    .view-btn:hover {
+      background: #aee7ff;
+      box-shadow: 0 0 10px #7dc8f7;
+      color: #000;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .project-box {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .project-box:nth-child(odd) {
+      animation-delay: 0.5s;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h3 class="logo"><a href="index.html">K<span>Portfolio</span></a></h3>
+
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="skill.html">Skills</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <h2>Achievements</h2>
+
+  <div class="project-row">
+    <div class="project-box">
+      <img src="college.png" alt="Certificate 1">
+      <h3>Research paper</h3>
+      <p>Certificate for building a recipe web project using HTML, CSS & JavaScript.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQGEDEFXv1WmMg/feedshare-shrink_2048_1536/B56ZVq1W.6GUAs-/0/1741254130525?e=1764201600&v=beta&t=P9ukP0WOxvNUeeXWgZaNAWAEEWyXH2dFYEKjK9An7oQ" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="apprecation.png" alt="Certificate 2">
+      <h3>Appreciation Award</h3>
+      <p>Recognition for outstanding creative project design and innovation.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQHb3uvVUh0YWw/feedshare-shrink_1280/B56ZjsF2J8IAAs-/0/1756307618484?e=1764201600&v=beta&t=2-xkGp5YllmPlKQUlljJaK4FceGDEwHUz1Xhq_4GrPc" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="figma.png" alt="Certificate 3">
+      <h3>Figma Bootcamp</h3>
+      <p>Certificate for UI/UX design excellence using Figma & interactive prototyping.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQGuDdWpHSJ1Gw/feedshare-shrink_1280/B56ZSyFxv6HQAk-/0/1738154648979?e=1764201600&v=beta&t=flh8gd7t3OO_BBfe7y3Zno5W5V6bADkDrVebTG2GP10" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="avnv.png" alt="Certificate 4">
+      <h3>AVNV Internship</h3>
+      <p>Achievement for creating an AI-based learning assistant project.</p>
+      <a href="C:\Users\Kanika Sharma\Downloads\(14) Kanika Sharma _ LinkedIn.html"class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="manipal.png" alt="Certificate 5">
+      <h3>Poster Participation</h3>
+      <p>Participation certificate for a tech innovation event at Manipal University.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQFrEozwAR3sag/feedshare-shrink_800/B56ZVwW7ZsGoAg-/0/1741346825766?e=1764201600&v=beta&t=HEksMOpxBOJVHA6DOuz0B4FzXoZS08LL2_H_k3ZPrPQ" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="ozone.png" alt="Certificate 6">
+      <h3>Ozone Space Internship</h3>
+      <p>Certificate of completion for internship as frontend web designer.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQGB0jRn2guwOA/feedshare-shrink_1280/B56Zlg2D8bJoAw-/0/1758266412152?e=1764201600&v=beta&t=B3spYZrrRAio7Ts6aFE4OGL_bvUD6CO6e9y1UbSDdyU" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="html.png" alt="Certificate 7">
+      <h3>HTML & CSS Excellence</h3>
+      <p>Recognized for strong frontend development skills and creativity.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQEDDiaO0yh-PQ/feedshare-shrink_480/B56ZSdqPhQHQAc-/0/1737811885598?e=1764201600&v=beta&t=TGtV7pB_ebQY9YYA6tR6c9SsLEsNyzdsv7XoD1d4UDA" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="python.png" alt="Certificate 8">
+      <h3>Python Programming</h3>
+      <p>Successfully completed Python programming certification course.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQFz0uoyDHscZw/feedshare-shrink_480/B56ZTCFC0zHwAY-/0/1738422891727?e=1764201600&v=beta&t=fm3pMJPfiLTEvkTfYLxx__KlGvA37nbGYzGLBnZLzIA" class="view-btn">View</a>
+    </div>
+
+    <div class="project-box">
+      <img src="js.png" alt="Certificate 9">
+      <h3>JavaScript Bootcamp</h3>
+      <p>Certificate for mastering core JavaScript concepts and DOM manipulation.</p>
+      <a href="https://media.licdn.com/dms/image/v2/D5622AQHEwfTpNmWhOg/feedshare-shrink_480/B56ZSg2nPHGsAg-/0/1737865460320?e=1764201600&v=beta&t=LzrvwiY2NapYdCEIZMqqQGeAm_s22cPijx6D5OECyQk" class="view-btn">View</a>
+    </div>
+  </div>
+</body>
+</html>

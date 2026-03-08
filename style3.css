@@ -1,0 +1,231 @@
+/* ===== General Reset ===== */
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Background */
+    body {
+      background: radial-gradient(circle at top left, #000000, #0a0a0a, #050505);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 80px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(135, 206, 250, 0.2);
+    }
+
+    .logo a {
+  color: white;               /* text color white */
+  text-decoration: none;      /* removes underline */
+}
+
+.logo a:hover {
+  color: #f1f1f1;             /* optional: hover color thoda light white */
+}
+
+.logo span {
+  color: #ff66cc;             /* agar 'Portfolio' alag color me chahiye to */
+}
+
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f2efef;
+    }
+
+    .logo span {
+      color: #7dc8f7;
+    }
+
+    .navbar ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #efeded;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background-color: #7dc8f7;
+      transition: width 0.3s;
+    }
+
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    .navbar a:hover {
+      color: #7dc8f7;
+    }
+
+    /* Title */
+    h2 {
+      color: #fdfcfc;
+      text-align: center;
+      margin-top: 150px;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background-color: #7dc8f7;
+      margin: 10px auto 0;
+      border-radius: 2px;
+      animation: slideIn 1s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        width: 0;
+      }
+      to {
+        width: 80px;
+      }
+    }
+
+/* ===== Project Grid Layout ===== */
+.project-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  padding: 0 80px 80px;
+}
+
+/* ===== Project Card ===== */
+.project-box {
+  margin-top:80px;
+  background: linear-gradient(145deg, #1a1a1a, #101010);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.project-box:hover {
+  transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px rgba(135, 206, 250, 0.6);
+      border: 1px solid rgba(135, 206, 250, 0.4);
+}
+
+/* ===== Image Styling ===== */
+.project-box img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 2px solid #0078ff;
+  transition: transform 0.4s ease;
+}
+
+.project-box:hover img {
+  transform: scale(1.05);
+}
+
+/* ===== Text Section ===== */
+.project-box h3 {
+  margin: 18px 0 8px;
+  font-size: 1.3rem;
+  color: #cce9fd;
+}
+
+.project-box p {
+  font-size: 0.95rem;
+    color: #ccc;
+  padding: 0 18px 25px;
+  line-height: 1.5;
+}
+
+/* ===== Button ===== */
+.view-btn {
+  display: inline-block;
+  background: #7dc8f7;
+  color: #000;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.3s;
+  margin-bottom: 18px;
+}
+
+.view-btn:hover {
+  background: #005ecc;
+  transform: scale(1.05);
+}
+
+/* ===== Animations ===== */
+@keyframes slideIn {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 90px;
+  }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 900px) {
+  header {
+    flex-direction: column;
+    padding: 20px 30px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .project-row {
+    padding: 0 40px 60px;
+  }
+}
+
+@media (max-width: 500px) {
+  h2 {
+    font-size: 2rem;
+  }
+
+  .project-box img {
+    height: 180px;
+  }
+
+  .view-btn {
+    padding: 8px 18px;
+  }
+}
